@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PocketPlan | Dark Mode</title>
+    <link rel="icon" href="budget.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <div class="app-container">
+        
+        <header class="glass-panel header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-bolt logo-icon"></i>
+                    <div>
+                        <h1>PocketPlan</h1>
+                        <p class="greeting" id="greeting">Welcome back</p>
+                    </div>
+                </div>
+            </div>
+            <button id="edit-budget-btn" class="btn-glow">
+                <i class="fas fa-wallet"></i> Budget
+            </button>
+        </header>
+
+        <section class="summary-section">
+            <div class="card glass-panel">
+                <div class="card-icon icon-balance"><i class="fas fa-scale-balanced"></i></div>
+                <div>
+                    <h3>Remaining</h3>
+                    <p id="display-balance">₹0</p>
+                </div>
+            </div>
+            
+            <div class="card glass-panel">
+                <div class="card-icon icon-spent"><i class="fas fa-fire"></i></div>
+                <div>
+                    <h3>Total Spent</h3>
+                    <p id="display-expenses">₹0</p>
+                </div>
+            </div>
+            <div class="card glass-panel">
+                <div class="card-icon icon-budget"><i class="fas fa-coins"></i></div>
+                <div>
+                    <h3>Monthly Budget</h3>
+                    <p id="display-budget">₹0</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="glass-panel progress-container">
+            <div class="progress-info">
+                <span>Budget Usage</span>
+                <span id="budget-percentage">0%</span>
+            </div>
+            <div class="progress-track">
+                <div id="progress-bar" class="progress-fill"></div>
+            </div>
+            <p id="budget-alert" class="hidden">⚠️ Warning: Overspending detected!</p>
+        </div>
+
+        <main class="main-grid">
+            
+            <section class="glass-panel form-section">
+                <div class="section-header-row">
+                    <h2><i class="fas fa-plus-circle"></i> New Transaction</h2>
+                </div>
+                
+                <form id="expense-form">
+                    <input type="hidden" id="edit-index">
+                    
+                    <div class="input-row">
+                        <div class="form-group" style="flex: 2;">
+                            <label>Description</label>
+                            <input type="text" id="expense-name" placeholder="e.g. Netflix Subscription" required>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label>Amount (₹)</label>
+                            <input type="number" id="expense-amount" placeholder="0" required min="1">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="expense-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category</label>
+                        <div class="category-grid">
+                            <input type="radio" name="category" value="Food" id="cat-food" checked>
+                            <label for="cat-food" class="cat-card">
+                                <i class="fas fa-burger"></i>
+                                <span>Food</span>
+                            </label>
+
+                            <input type="radio" name="category" value="Travel" id="cat-travel">
+                            <label for="cat-travel" class="cat-card">
+                                <i class="fas fa-jet-fighter"></i>
+                                <span>Travel</span>
+                            </label>
+
+                            <input type="radio" name="category" value="Shopping" id="cat-shopping">
+                            <label for="cat-shopping" class="cat-card">
+                                <i class="fas fa-bag-shopping"></i>
+                                <span>Shop</span>
+                            </label>
+
+                            <input type="radio" name="category" value="Bills" id="cat-bills">
+                            <label for="cat-bills" class="cat-card">
+                                <i class="fas fa-wifi"></i>
+                                <span>Bills</span>
+                            </label>
+
+                            <input type="radio" name="category" value="Entertainment" id="cat-ent">
+                            <label for="cat-ent" class="cat-card">
+                                <i class="fas fa-gamepad"></i>
+                                <span>Fun</span>
+                            </label>
+
+                            <input type="radio" name="category" value="Other" id="cat-other">
+                            <label for="cat-other" class="cat-card">
+                                <i class="fas fa-bolt"></i>
+                                <span>Other</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="submit-btn">ADD EXPENSE</button>
+                        <button type="button" class="btn-secondary hidden" id="cancel-edit">CANCEL</button>
+                    </div>
+                </form>
+            </section>
+
+            <div class="right-column">
+                
+                <section class="glass-panel chart-section">
+                    <h2>Spending Analysis</h2>
+                    <div class="chart-wrapper">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </section>
+
+                <div class="glass-panel savings-card">
+                    <div class="savings-content">
+                        <h3>Future Goals 🚀</h3>
+                        <p>Keep your savings growing.</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1634733988138-bf2c3a2a13fa?q=80&w=400&auto=format&fit=crop" 
+                         alt="Crypto Coin 3D" class="savings-img">
+                </div>
+            </div>
+        </main>
+
+        <section class="glass-panel history-section">
+            <div class="section-header-row">
+                <h2>Transaction History</h2>
+                <div class="export-actions">
+                    <button onclick="exportCSV()" class="btn-small"><i class="fas fa-file-csv"></i> CSV</button>
+                    <button onclick="exportPDF()" class="btn-small"><i class="fas fa-file-pdf"></i> PDF</button>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table id="expense-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Details</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expense-list">
+                        </tbody>
+                </table>
+                <div id="empty-state" class="empty-state">
+                    <i class="fas fa-ghost"></i>
+                    <p>No spooky spending yet!</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal glass-panel">
+            <h3>Update Limit</h3>
+            <p>Set your new monthly maximum.</p>
+            <input type="number" id="budget-input" placeholder="Amount in ₹">
+            <div class="modal-actions">
+                <button id="close-modal" class="btn-secondary">Cancel</button>
+                <button id="save-budget" class="btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
